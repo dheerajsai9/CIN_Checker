@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CIN &amp; LLPIN Checker — FileSure</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo-mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">FILESURE</span>
+          <span class="brand-divider">|</span>
+          <span class="brand-sub">CIN &amp; LLPIN Checker</span>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="badge-subtle">MCA Format Validator</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero">
+      <h1>Bulk CIN &amp; LLPIN Checker</h1>
+      <p class="subtitle">
+        Paste one or more 21-character Indian Corporate Identity Numbers (CIN) or LLP Identification Numbers (LLPIN) below to instantly verify format, listing status, state, incorporation year, and company type.
+      </p>
+    </section>
+
+    <section class="card input-card">
+      <div class="input-header">
+        <label for="id-input" class="input-label">Enter CINs or LLPINs (one per line)</label>
+        <div class="input-actions">
+          <button type="button" id="sample-btn" class="btn btn-ghost">Load sample list</button>
+          <button type="button" id="clear-btn" class="btn btn-ghost">Clear</button>
+        </div>
+      </div>
+
+      <textarea
+        id="id-input"
+        rows="6"
+        spellcheck="false"
+        placeholder="Example:
+L17110MH1973PLC019786
+U62013MH2023PTC411571
+AAA-1234"
+      ></textarea>
+
+      <div class="input-footer">
+        <span id="line-count" class="muted">0 lines entered</span>
+        <div class="footer-btns">
+          <button type="button" id="check-btn" class="btn btn-primary">Check Numbers</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="summary-section" class="summary-grid hidden" aria-live="polite">
+      <div class="stat-card">
+        <span class="stat-label">Total Checked</span>
+        <span id="stat-total" class="stat-value">0</span>
+      </div>
+      <div class="stat-card stat-valid">
+        <span class="stat-label">Valid</span>
+        <span id="stat-valid" class="stat-value">0</span>
+      </div>
+      <div class="stat-card stat-invalid">
+        <span class="stat-label">Invalid</span>
+        <span id="stat-invalid" class="stat-value">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Companies</span>
+        <span id="stat-companies" class="stat-value">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">LLPs</span>
+        <span id="stat-llps" class="stat-value">0</span>
+      </div>
+    </section>
+
+    <section id="results-section" class="card results-card hidden">
+      <div class="toolbar">
+        <div class="tabs" role="tablist" aria-label="Filter results">
+          <button type="button" class="tab active" data-filter="all">All</button>
+          <button type="button" class="tab" data-filter="valid">Valid</button>
+          <button type="button" class="tab" data-filter="invalid">Invalid</button>
+          <button type="button" class="tab" data-filter="company">Companies</button>
+          <button type="button" class="tab" data-filter="llp">LLPs</button>
+        </div>
+
+        <div class="toolbar-right">
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Filter by ID, state, or type..."
+            aria-label="Filter results"
+          />
+          <button type="button" id="export-btn" class="btn btn-secondary">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Input ID</th>
+              <th>Status</th>
+              <th>Entity</th>
+              <th>Listing</th>
+              <th>State / UT</th>
+              <th>Year</th>
+              <th>Company Type</th>
+              <th>Details / Issues</th>
+            </tr>
+          </thead>
+          <tbody id="results-tbody"></tbody>
+        </table>
+      </div>
+
+      <div id="mobile-cards" class="mobile-cards"></div>
+
+      <div id="no-matches" class="empty-state hidden">
+        <p>No results match your current filter.</p>
+      </div>
+    </section>
+
+    <section id="empty-prompt" class="empty-prompt">
+      <div class="empty-icon" aria-hidden="true">⌘</div>
+      <h2>Ready when you are</h2>
+      <p>Paste a list of CINs or LLPINs above, or click <strong>Load sample list</strong> to see how the validator handles valid, invalid, and tricky entries.</p>
+    </section>
+
+    <section class="card reference-card">
+      <h2>How CIN &amp; LLPIN codes are structured</h2>
+      <div class="ref-grid">
+        <div class="ref-block">
+          <h3>21-Character CIN</h3>
+          <code class="anatomy">
+            <span class="seg seg-list" title="Listing status">L</span><span class="seg seg-nic" title="Industry code">17110</span><span class="seg seg-state" title="State code">MH</span><span class="seg seg-year" title="Year of incorporation">1973</span><span class="seg seg-type" title="Company type">PLC</span><span class="seg seg-roc" title="ROC registration number">019786</span>
+          </code>
+          <ul class="ref-list">
+            <li><strong>L / U:</strong> Listed or Unlisted</li>
+            <li><strong>5 digits:</strong> NIC industry code</li>
+            <li><strong>2 letters:</strong> State or UT code</li>
+            <li><strong>4 digits:</strong> Year of incorporation</li>
+            <li><strong>3 letters:</strong> Company type (PTC, PLC, OPC, etc.)</li>
+            <li><strong>6 digits:</strong> ROC registration number</li>
+          </ul>
+        </div>
+        <div class="ref-block">
+          <h3>LLPIN Format</h3>
+          <code class="anatomy">
+            <span class="seg seg-list" title="3 uppercase letters">AAA</span><span class="seg seg-dash">-</span><span class="seg seg-roc" title="4 digits">1234</span>
+          </code>
+          <ul class="ref-list">
+            <li><strong>3 letters:</strong> Uppercase alphabetical prefix</li>
+            <li><strong>Hyphen (-):</strong> Standard separator</li>
+            <li><strong>4 digits:</strong> Sequential registration digits</li>
+            <li><em>Note:</em> LLPINs do not encode listing status, state, or incorporation year.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Built for the <strong>FileSure</strong> CIN Checker take-home project. Format-level validation only — does not query live MCA records.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
